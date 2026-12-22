@@ -1,0 +1,12 @@
+/dist/
+*.exe
+*.pdb
+*.pfx
+*.key
+/release/
+/.signing-*/
+*.pem
+*.p12
+.env
+.vs/
+.idea/
