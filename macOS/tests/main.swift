@@ -1,4 +1,8 @@
 import Foundation
+#if canImport(CoreGraphics)
+import CoreGraphics
+#endif
+
 func inside(_ outer: CGRect, _ inner: CGRect) -> Bool {
     inner.minX >= outer.minX-0.000001 && inner.minY >= outer.minY-0.000001 &&
     inner.maxX <= outer.maxX+0.000001 && inner.maxY <= outer.maxY+0.000001
@@ -37,3 +41,17 @@ for mask in 0..<16 {
     }
 }
 print("Passed \(count) layout and preference round trips")
+
+
+// Reject malformed settings without losing support for unused slots.
+var bad = Preferences()
+precondition(bad.valid)
+bad.slots[2] = CGRect(x: 0.9, y: 0, width: 0.2, height: 0.3)
+precondition(!bad.valid)
+bad.slots[2] = nil
+bad.main = .zero
+precondition(!bad.valid)
+bad.main = Preferences.unit
+bad.zoom = 8.1
+precondition(!bad.valid)
+print("Passed settings validation checks")

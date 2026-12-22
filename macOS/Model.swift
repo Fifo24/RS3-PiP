@@ -1,4 +1,8 @@
 import Foundation
+#if canImport(CoreGraphics)
+import CoreGraphics
+#endif
+
 
 struct Preferences: Codable {
     static let unit = CGRect(x: 0, y: 0, width: 1, height: 1)
@@ -10,10 +14,19 @@ struct Preferences: Codable {
     var pinned = false
     var window: CGRect?
     var valid: Bool {
-        slots.count == 4 && shown.count == 4 && (0.25...8).contains(zoom) &&
-        ([main] + slots.compactMap { $0 }).allSatisfy {
-            $0.width > 0 && $0.height > 0 && $0.minX >= 0 && $0.minY >= 0 && $0.maxX <= 1.000001 && $0.maxY <= 1.000001
+        guard slots.count == 4, shown.count == 4 else { return false }
+        guard zoom >= 0.25, zoom <= 8 else { return false }
+        guard Self.validCrop(main) else { return false }
+        for case let crop? in slots {
+            if !Self.validCrop(crop) { return false }
         }
+        return true
+    }
+
+    private static func validCrop(_ crop: CGRect) -> Bool {
+        guard crop.width > 0, crop.height > 0 else { return false }
+        guard crop.minX >= 0, crop.minY >= 0 else { return false }
+        return crop.maxX <= 1.000001 && crop.maxY <= 1.000001
     }
 
     mutating func setZoom(_ value: CGFloat) {
