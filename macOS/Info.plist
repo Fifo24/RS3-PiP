@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>RS3 PiP</string>
+<key>CFBundleDisplayName</key><string>RS3 PiP</string>
+<key>CFBundleIdentifier</key><string>io.github.fifo24.rs3pip</string>
+<key>CFBundleExecutable</key><string>RS3PiP</string>
+<key>CFBundleIconFile</key><string>RS3PiP.icns</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleShortVersionString</key><string>0.1.0</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>LSUIElement</key><true/>
+<key>LSMultipleInstancesProhibited</key><true/>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSScreenCaptureUsageDescription</key><string>Display a local live preview of the RuneScape game window and selected areas.</string>
+</dict></plist>

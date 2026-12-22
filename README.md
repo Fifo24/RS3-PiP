@@ -2,9 +2,13 @@
 
 # RS3 PiP
 
-A floating picture-in-picture preview for one windowed RuneScape 3 client on Windows 11 x64. Keep an eye on the game while using another app, or pin the preview above the game itself.
+A floating picture-in-picture preview for a windowed RuneScape 3 client. Keep an eye on the game while using another app, or pin the preview above the game itself.
 
-**Version 0.6.0** · Windows only · Unofficial project, unaffiliated with Jagex.
+**Windows 0.6.0** · [macOS 14+ experimental preview](macOS/README.md) · Unofficial project, unaffiliated with Jagex.
+
+## macOS preview
+
+See the [Mac build and test guide](macOS/README.md) for Apple Silicon and Intel. This preview uses screen recording permission, processes frames locally and saves preferences in UserDefaults. The macOS build has no Developer ID signature or notarization.
 
 ## Features
 
@@ -19,9 +23,9 @@ This repository includes the source and build instructions. Check **Releases** f
 
 ## How it works
 
-The app uses Windows DWM thumbnails of the rs2client.exe window. It does not read game memory, inject code, automate gameplay or send clicks to the game. It stores coordinates and preferences locally. The app does not upload gameplay or save screenshots.
+The Windows app uses DWM thumbnails of the rs2client.exe window. The experimental Mac app uses ScreenCaptureKit for a single game window. It does not read game memory, inject code, automate gameplay or send clicks to the game. It stores coordinates and preferences locally. The app does not upload gameplay or save screenshots.
 
-## Start
+## Windows setup
 
 Exit any previous copy from the tray, extract all files to a writable folder and run Start.cmd. This builds and launches dist/RS3PiP.exe using the Windows .NET Framework 4.x x64 C# compiler. Launch the EXE directly next time. Build.cmd builds without launching and writes dist/SHA256.txt. Local builds are unsigned and Windows may block them. Keep security protections enabled. For a published binary, check the release notes and verify its digital signature before launching.
 
@@ -51,11 +55,9 @@ Right-click the tray icon or preview and open **Indicators**. Pick Top left, Top
 
 Each row has two fixed half-width cells. A missing neighbor leaves an empty cell. An entirely empty row collapses. Each row uses at most 20% of the window height. Content fits without stretching. The whole preview moves and resizes together. Wheel zoom applies only over the main image.
 
-For testing, select four distinct counters and verify live updates, toggle individual slots, resize, zoom the center, then hide and restore all four. Confirm the top and bottom positions stay fixed.
-
 ## Development
 
-GitHub Actions runs a Windows build, checks the executable hash and tests saving and restoring settings. Build.cmd creates an unsigned local build. Sign-Release.ps1 is an optional tool for maintainers who already have a compatible certificate. It is not part of the build, tests or normal app startup.
+GitHub Actions runs a Windows build, checks the executable hash and tests saving and restoring settings. Build.cmd creates an unsigned local build. 
 
 ## Code signing policy
 
@@ -76,7 +78,7 @@ Current releases are unsigned unless explicitly stated otherwise.
 ### Build and release process
 
 - All source code is publicly available on GitHub.
-- Windows builds are generated using GitHub Actions.
+- Windows and macOS have separate GitHub Actions workflows.
 - External contributions require maintainer review.
 - Signing requests require manual approval.
 - Official releases are distributed through GitHub Releases.
@@ -94,8 +96,7 @@ The application does not implement:
 - Game memory reading
 - Gameplay automation
 
-Window preferences, zoom settings and selected regions
-are stored locally in:
+On macOS, preferences are stored locally in UserDefaults. On Windows, window preferences, zoom settings and selected regions are stored locally in:
 
 %LOCALAPPDATA%\\RS3PiP\\window.txt
 
