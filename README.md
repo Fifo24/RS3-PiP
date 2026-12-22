@@ -53,7 +53,50 @@ Each row has two fixed half-width cells. A missing neighbor leaves an empty cell
 
 For testing, select four distinct counters and verify live updates, toggle individual slots, resize, zoom the center, then hide and restore all four. Confirm the top and bottom positions stay fixed.
 
-
 ## Development
 
 GitHub Actions runs a Windows build, checks the executable hash and tests saving and restoring settings. Build.cmd creates an unsigned local build. Sign-Release.ps1 is an optional tool for maintainers who already have a compatible certificate. It is not part of the build, tests or normal app startup.
+
+## Code signing policy
+
+RS3 PiP is an open-source project distributed through
+official GitHub Releases.
+
+We are currently preparing to apply for free code signing
+through the SignPath Foundation.
+
+Current releases are unsigned unless explicitly stated otherwise.
+
+### Project roles
+
+- Author and maintainer: [Fifo24](https://github.com/Fifo24)
+- Code reviewer: [Fifo24](https://github.com/Fifo24)
+- Release approver: [Fifo24](https://github.com/Fifo24)
+
+### Build and release process
+
+- All source code is publicly available on GitHub.
+- Windows builds are generated using GitHub Actions.
+- External contributions require maintainer review.
+- Signing requests require manual approval.
+- Official releases are distributed through GitHub Releases.
+
+## Privacy policy
+
+RS3 PiP does not collect, transmit or sell personal information.
+
+The application does not implement:
+
+- Telemetry or analytics
+- Network communication
+- User tracking
+- Screenshot or video recording
+- Game memory reading
+- Gameplay automation
+
+Window preferences, zoom settings and selected regions
+are stored locally in:
+
+%LOCALAPPDATA%\\RS3PiP\\window.txt
+
+No captured game images are stored on disk.
