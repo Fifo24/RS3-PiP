@@ -1,0 +1,27 @@
+name: macOS build
+on:
+  push:
+    paths: ['macOS/**', '.github/workflows/macos.yml', 'assets/RS3PiP.png']
+  pull_request:
+    paths: ['macOS/**', '.github/workflows/macos.yml', 'assets/RS3PiP.png']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test and build for Intel and Apple Silicon
+        run: bash macOS/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RS3PiP-macOS-universal-preview
+          path: |
+            macOS/out/RS3PiP-macOS-universal.zip
+            macOS/out/SHA256.txt
+          if-no-files-found: error
+          retention-days: 7
