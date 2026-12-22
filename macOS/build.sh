@@ -20,7 +20,7 @@ cp Info.plist "$app/Contents/"
 plutil -lint "$app/Contents/Info.plist"
 bin="$app/Contents/MacOS/RS3PiP"
 xcrun lipo -create "$tmp/arm64" "$tmp/x86_64" -output "$bin"
-xcrun lipo -verify_arch arm64 x86_64 "$bin"
+xcrun lipo "$bin" -verify_arch arm64 x86_64
 icons="$tmp/RS3PiP.iconset"
 mkdir -p "$icons"
 for n in 16 32 128 256 512; do
